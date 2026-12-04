@@ -89,6 +89,7 @@
       <dt>Idea</dt><dd>Existing stream-synopses engines are Java-based and hard to plug into neural-learning pipelines. To our knowledge this is the first parallel one in Python. It runs on Dask, which TensorFlow reads directly. Built at SoftNet Lab, Technical University of Crete.</dd>
       <dt>Method</dt><dd>12 sublinear-memory sketches (HyperLogLog++, Count-Min, Bloom filter, Q-Digest, sampling) behind one add/merge/estimate interface, so partitions build in parallel and merge.</dd>
       <dt>Result</dt><dd>2&times; speed-up on 2 workers, 3&times; on 4. Used in the SuBiTO Bayesian-optimisation framework, it made preprocessing 50% faster than NumPy on CIFAR-10 and 10&ndash;16% faster on UCF-50 and Jena Climate, with no loss of statistical accuracy.</dd>
+      <dt>Limitations</dt><dd>The speed-ups were measured on synthetic data in Google Colab Pro (50 GB RAM, four cores). Scaling is sublinear: going from 2 to 4 workers cut time to about two-thirds rather than half, because merging partial sketches and Dask&rsquo;s scheduling cost grow with the number of workers, and above four workers time went up. In SuBiTO the Bayesian-optimisation training trials dominate total time, so gains stop at 2 workers, and most of the datasets were too small for Dask to beat NumPy; only CIFAR-10 (200,000 images) was clearly faster. The Java-based SDEaaS engine is faster at raw sketch operations; this engine&rsquo;s advantage is that TensorFlow can use its output directly.</dd>
     </dl>
     <p class="actions"><a href="https://github.com/mikekrat/A-Toolkit-for-Scalable-Preprocessing-and-Neural-Learning-with-Tensorflow-and-Dask">Code</a></p>
   </article>
@@ -101,6 +102,7 @@
       <dt>Method</dt><dd>An nf-core-style Nextflow pipeline runs three taggers (EXTRACT, scispaCy and the EMERALD deep-learning NER) in Docker/Singularity containers over sharded input. An ID normaliser maps every tagger&rsquo;s entities to canonical UMLS and ontology IDs, and entity pairs are counted at sentence, paragraph, document and cross-paper level, with provenance for every count.</dd>
       <dt>Testing</dt><dd>nf-test tests for each module; traced, resumable runs; a GPU profile that speeds up EMERALD NER about 7&times; and falls back to CPU automatically.</dd>
       <dt>Result</dt><dd>Validated end to end on 10,000 abstracts and designed to scale to the full 40M-abstract corpus. Manuscript in preparation (Pavlopoulos Lab).</dd>
+      <dt>Limitations</dt><dd>Validated on 10,000 abstracts so far; the full corpus needs high-memory machines, since on ordinary virtual machines a full run can crash or take many hours. Without a UMLS API key, ID resolution falls back to a partial ontology search, so fewer entities get canonical IDs.</dd>
     </dl>
   </article>
 </section>
