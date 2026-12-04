@@ -19,7 +19,7 @@
   </nav>
   <ul class="facts">
     <li><b>2,061</b><span>peak Elo, Cambridge Battlecode 2026</span></li>
-    <li><b>US$1M</b><span>virtual portfolio, Bloomberg Trading Challenge</span></li>
+    <li><b>0.621</b><span>Brier score vs 0.612 for Bet365&rsquo;s odds, Pricing the Match</span></li>
     <li><b>10/10</b><span>MEng thesis, scalable ML preprocessing</span></li>
   </ul>
 </header>
@@ -31,71 +31,77 @@
   <article class="card">
     <div class="meta"><span>Oct &ndash; Nov 2026</span><span>C++ &middot; WebAssembly &middot; multi-agent AI</span></div>
     <h3>Cambridge Battlecode 2026 &mdash; team &ldquo;Manta&rdquo;</h3>
-    <p>Four-person team in Cambridge&rsquo;s AI programming competition. We wrote a bot that plays a full match on its own against other teams&rsquo; bots, with no human input once a game starts.</p>
-    <ul>
-      <li><b>Peak Elo 2,061</b>, Platinum tier; peak 5th among UK student teams and #56 of 793 teams overall, over 1,800+ ranked matches.</li>
-      <li>Decentralised design: every champion runs its own instance and coordinates only through a small shared-memory buffer to draft, clear and capture camps, bank gems and buy items, all under a fixed per-turn compute budget.</li>
-      <li>Route planning with bitboards and cached distance fields.</li>
-      <li>Every new version was A/B-tested against our past bots on a deterministic 54&ndash;72-game benchmark (9 maps, both sides) before going to ranked play.</li>
-      <li>We studied replays of the top teams to find where we lost games; the fixes took the bot from 1,500 to 1,700 Elo overnight.</li>
-    </ul>
+    <p class="oneliner">A bot that plays a full strategy game against other teams&rsquo; bots. We improved it the way you would a trading system: a change shipped only if it beat the previous version on a fixed benchmark.</p>
+    <dl class="pipe">
+      <dt>Idea</dt><dd>Four-person team in Cambridge&rsquo;s AI programming competition. Once a game starts there is no human input; the bot makes every decision itself.</dd>
+      <dt>Method</dt><dd>Decentralised design: every champion runs its own instance and coordinates only through a small shared-memory buffer to draft, clear and capture camps, bank gems and buy items, all under a fixed per-turn compute budget. Route planning with bitboards and cached distance fields.</dd>
+      <dt>Testing</dt><dd>Every new version was A/B-tested against our past bots on a deterministic 54&ndash;72-game benchmark (9 maps, both sides), then in unranked games against selected opponents, before going to ranked play. We studied replays of the top teams to find where we lost.</dd>
+      <dt>Result</dt><dd><b>Peak Elo 2,061</b>, Platinum tier; peak 5th among UK student teams and #56 of 793 teams, over 1,800+ ranked matches. One round of replay-driven fixes took the bot from 1,500 to 1,700 Elo overnight.</dd>
+      <dt>Limitations</dt><dd>A benchmark against our own past bots can miss weaknesses that only stronger opponents expose, which is why releases also went through games against selected teams.</dd>
+    </dl>
     <p class="note">Code repository will be linked here once it is made public.</p>
-  </article>
-
-  <article class="card">
-    <div class="meta"><span>Oct &ndash; Nov 2026</span><span>Python &middot; pandas &middot; NumPy</span></div>
-    <h3>Bloomberg Global Trading Challenge 2026 &mdash; UCL team &ldquo;Jollof Rice and Peas&rdquo;</h3>
-    <p>Five weeks managing a virtual US$1M portfolio on live market data, as one of 19 UCL teams in a competition that drew 11,000+ students from 396 universities in 2025.</p>
-    <ul>
-      <li>Built a stock screener that rates each equity 0&ndash;100 for a one-month horizon from five weighted signals: risk-adjusted trend, momentum pace, volatility band, 10-day vs 30-day volatility regime, and liquidity. Moves that had already run too far are penalised.</li>
-      <li>Combined the screener with the earnings calendar: we took positions in shortlisted companies ahead of their scheduled earnings dates, to capture the move on the announcement.</li>
-    </ul>
   </article>
 
   <article class="card">
     <div class="meta"><span>Nov 2026</span><span>Python &middot; Streamlit &middot; pytest</span></div>
     <h3>Pricing the Match</h3>
-    <p>How a betting operator prices a Premier League match, and what its profit depends on. Built in five steps on six seasons of real data (2,280 matches, 2025/26 held out for testing).</p>
-    <ul>
-      <li>An Elo + logistic-regression model scores a Brier score of 0.621 on the held-out season, against 0.612 for Bet365&rsquo;s odds with the margin removed and 0.657 for base rates.</li>
-      <li>A 5,000-season simulation shows how much sharp bettors cost the operator: at a 5,000 stake limit, profit turns negative.</li>
-      <li>Moving the price when unexpected money arrives earns 61% more than a fixed book, and more than an LMSR market maker.</li>
-      <li>Built with an AI coding assistant (Claude). I sourced and ran the real data, chose which improvements to build, and found an Elo bug for promoted teams by cross-checking outputs between steps. The <a href="https://github.com/mikekrat/pricing-the-match/blob/main/BUILD_LOG.md">build log</a> records who did what.</li>
-    </ul>
+    <p class="oneliner">A bookmaker is a market maker. This project prices Premier League matches, measures how much informed (&ldquo;sharp&rdquo;) bettors cost the book, and shows how moving prices on unexpected money turns that flow from a cost into information.</p>
+    <dl class="pipe">
+      <dt>Data</dt><dd>Six Premier League seasons, 2020/21 to 2025/26: 2,280 matches with results and bookmaker odds from football-data.co.uk. The 2025/26 season is held out for testing.</dd>
+      <dt>Method</dt><dd>Elo ratings plus logistic regression for match probabilities; a margin turns them into odds. A 5,000-season simulation with casual and sharp bettors measures operator profit, and compares a fixed book, a book that moves on unexpected money, and an LMSR market maker. A Poisson goals model prices over/under markets.</dd>
+      <dt>Testing</dt><dd>Walk-forward over four seasons, each predicted only from the seasons before it. A no-look-ahead check: changing a match&rsquo;s result must not change that match&rsquo;s own pre-match rating. Every step was run first on a synthetic league with known probabilities, where the right answer is known in advance. 42 automated tests.</dd>
+      <dt>Result</dt><dd>Brier score 0.621 on the held-out season, against 0.612 for Bet365&rsquo;s margin-free odds and 0.657 for base rates. With a fixed book, sharp bettors turn profit negative at a 5,000 stake limit; moving the price on unexpected money earns 61% more than a fixed book at a 1,000 limit.</dd>
+      <dt>Limitations</dt><dd>&ldquo;Truth&rdquo; is the bookmaker&rsquo;s own margin-free probabilities, so the sharp bettor&rsquo;s edge is an upper bound. There is one test season, so differences in the third decimal place of a score are noise. Profit levels with moving prices are optimistic; the ordering of the rules is the finding.</dd>
+      <dt>Who did what</dt><dd>Built with an AI coding assistant (Claude). I sourced and ran the real data, chose which improvements to build, and found an Elo bug for promoted teams by cross-checking outputs between steps. The <a href="https://github.com/mikekrat/pricing-the-match/blob/main/BUILD_LOG.md">build log</a> records who did what.</dd>
+    </dl>
     <p class="actions"><a href="https://pricing-the-match.streamlit.app">Live app</a><a href="https://github.com/mikekrat/pricing-the-match">Code</a></p>
+  </article>
+
+  <article class="card">
+    <div class="meta"><span>Oct &ndash; Nov 2026</span><span>Python &middot; pandas &middot; NumPy</span></div>
+    <h3>Bloomberg Global Trading Challenge 2026 &mdash; UCL team &ldquo;Jollof Rice and Peas&rdquo;</h3>
+    <p class="oneliner">A rules-based stock screener plus an earnings-calendar trade, run live on a virtual US$1M portfolio for five weeks.</p>
+    <dl class="pipe">
+      <dt>Context</dt><dd>One of 19 UCL teams in a global competition that drew 11,000+ students from 396 universities in 2025, trading on live market data.</dd>
+      <dt>Method</dt><dd>A Python screener rates each equity 0&ndash;100 for a one-month horizon from five weighted signals: risk-adjusted trend, momentum pace, volatility band, 10-day vs 30-day volatility regime, and liquidity. Moves that had already run too far are penalised. We took positions in shortlisted companies ahead of their scheduled earnings dates, to capture the move on the announcement.</dd>
+      <dt>Result</dt><dd>The portfolio did not do well over the five weeks.</dd>
+      <dt>Limitations</dt><dd>Five weeks is far too short to tell skill from luck, and a position held into an earnings release can move sharply either way.</dd>
+    </dl>
   </article>
 
   <article class="card">
     <div class="meta"><span>7&ndash;8 Nov 2026</span><span>FastAPI &middot; Keycloak &middot; Postgres &middot; Redis &middot; Docker</span></div>
     <h3>MarketMate &mdash; Agentverse 2026 hackathon</h3>
-    <p>A five-person hackathon build that turns group-chat arguments into prediction markets. Friends bet play-money chips on an order book, and a Gemini agent drafts the bets, briefs the bidders with web facts and settles them from published results.</p>
-    <ul>
-      <li>I owned the backend and infrastructure: the FastAPI gateway with Keycloak sign-in, Postgres and Redis, WebSocket live updates, and the Docker Compose stacks for development and production.</li>
-    </ul>
+    <p class="oneliner">Prediction markets for group chats: a Gemini agent turns an argument into a priced bet and settles it from published results.</p>
+    <dl class="pipe">
+      <dt>Idea</dt><dd>Friends bet play-money chips on an order book. The tightest bidder becomes market maker and sets a window; everyone else bets above or below it, and the market creator picks how winners are paid (binary, linear, log or pot).</dd>
+      <dt>My part</dt><dd>Backend and infrastructure in a five-person team: the FastAPI gateway with Keycloak sign-in, Postgres and Redis, WebSocket live updates, and the Docker Compose stacks for development and production.</dd>
+      <dt>Limitations</dt><dd>A two-day prototype: the full bidding auction runs in the engine but is not yet in the interface.</dd>
+    </dl>
     <p class="actions"><a href="https://github.com/Edgshirley/Agentverse_2026">Code</a></p>
   </article>
 
   <article class="card">
     <div class="meta"><span>Oct 2023 &ndash; Jul 2025</span><span>Python &middot; Dask &middot; TensorFlow</span></div>
     <h3>MEng thesis: scalable preprocessing for neural learning (10/10)</h3>
-    <p>To our knowledge, the first parallel Python stream-synopses engine, built at SoftNet Lab, Technical University of Crete. Existing engines are Java-based and hard to plug into neural-learning pipelines, so this one runs on Dask, which TensorFlow reads directly.</p>
-    <ul>
-      <li>12 sublinear-memory sketches (HyperLogLog++, Count-Min, Bloom filter, Q-Digest, sampling) behind one add/merge/estimate interface, so partitions build in parallel and merge: 2&times; speed-up on 2 workers, 3&times; on 4.</li>
-      <li>Used it to remove the preprocessing bottleneck of SuBiTO, a Bayesian-optimisation framework for learning over streaming data: preprocessing 50% faster than NumPy on CIFAR-10 and 10&ndash;16% faster on UCF-50 and Jena Climate, with no loss of statistical accuracy.</li>
-    </ul>
+    <p class="oneliner">A Python library of mergeable sketches that summarise huge data streams in little memory, so preprocessing for machine learning can run in parallel.</p>
+    <dl class="pipe">
+      <dt>Idea</dt><dd>Existing stream-synopses engines are Java-based and hard to plug into neural-learning pipelines. To our knowledge this is the first parallel one in Python. It runs on Dask, which TensorFlow reads directly. Built at SoftNet Lab, Technical University of Crete.</dd>
+      <dt>Method</dt><dd>12 sublinear-memory sketches (HyperLogLog++, Count-Min, Bloom filter, Q-Digest, sampling) behind one add/merge/estimate interface, so partitions build in parallel and merge.</dd>
+      <dt>Result</dt><dd>2&times; speed-up on 2 workers, 3&times; on 4. Used in the SuBiTO Bayesian-optimisation framework, it made preprocessing 50% faster than NumPy on CIFAR-10 and 10&ndash;16% faster on UCF-50 and Jena Climate, with no loss of statistical accuracy.</dd>
+    </dl>
     <p class="actions"><a href="https://github.com/mikekrat/A-Toolkit-for-Scalable-Preprocessing-and-Neural-Learning-with-Tensorflow-and-Dask">Code</a></p>
   </article>
 
   <article class="card">
     <div class="meta"><span>Nov 2025 &ndash; Jul 2026</span><span>Nextflow &middot; NER &middot; Python</span></div>
     <h3>Biomedical literature mining &mdash; BSRC Alexander Fleming</h3>
-    <p>An nf-core/Nextflow pipeline that mines biomedical abstracts for links between genes, proteins, diseases and other entities, using named-entity recognition and co-occurrence.</p>
-    <ul>
-      <li>Runs three taggers (EXTRACT, scispaCy and the EMERALD deep-learning NER) in Docker/Singularity containers over sharded input, then merges their outputs.</li>
-      <li>I wrote the ID normaliser that maps every tagger&rsquo;s entities to canonical UMLS and ontology IDs (UMLS API, persistent cross-run cache), and the module that counts entity pairs at sentence, paragraph, document and cross-paper level, with provenance for every count.</li>
-      <li>A GPU profile speeds up EMERALD NER about 7&times; and falls back to CPU automatically; every module has nf-test tests, and runs are traced and resumable.</li>
-      <li>Validated end to end on 10,000 abstracts and designed to scale to the full 40M-abstract corpus. Manuscript in preparation (Pavlopoulos Lab).</li>
-    </ul>
+    <p class="oneliner">A pipeline that reads biomedical abstracts and finds which genes, proteins and diseases are mentioned together, at the scale of the whole literature.</p>
+    <dl class="pipe">
+      <dt>Method</dt><dd>An nf-core-style Nextflow pipeline runs three taggers (EXTRACT, scispaCy and the EMERALD deep-learning NER) in Docker/Singularity containers over sharded input. An ID normaliser maps every tagger&rsquo;s entities to canonical UMLS and ontology IDs, and entity pairs are counted at sentence, paragraph, document and cross-paper level, with provenance for every count.</dd>
+      <dt>Testing</dt><dd>nf-test tests for each module; traced, resumable runs; a GPU profile that speeds up EMERALD NER about 7&times; and falls back to CPU automatically.</dd>
+      <dt>Result</dt><dd>Validated end to end on 10,000 abstracts and designed to scale to the full 40M-abstract corpus. Manuscript in preparation (Pavlopoulos Lab).</dd>
+    </dl>
   </article>
 </section>
 

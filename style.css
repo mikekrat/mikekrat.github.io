@@ -42,3 +42,8 @@ footer { color: var(--muted); font-size: 0.85rem; padding-top: 48px; padding-bot
   .timeline { grid-template-columns: 1fr; gap: 2px; }
   .timeline dd { margin-bottom: 12px; }
 }
+.oneliner { font-size: 1.05rem; border-left: 3px solid var(--accent); padding-left: 12px; margin: 4px 0 14px !important; }
+.pipe { display: grid; grid-template-columns: 110px 1fr; gap: 8px 16px; margin: 0 0 6px; }
+.pipe dt { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding-top: 4px; }
+.pipe dd { margin: 0; }
+@media (max-width: 600px) { .pipe { grid-template-columns: 1fr; gap: 2px; } .pipe dd { margin-bottom: 10px; } }
